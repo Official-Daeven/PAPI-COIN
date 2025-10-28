@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPI — The Pepe’s Rich Daddy</title>
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;background:#000;color:#eee;overflow-x:hidden;animation:fadeIn 1.5s ease-in-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 10%;background:rgba(20,20,20,0.8);
+      backdrop-filter:blur(10px);position:fixed;width:100%;top:0;z-index:100;border-bottom:1px solid rgba(128,0,255,0.3)}
+    .logo{display:flex;align-items:center;font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:700;color:#bb86fc}
+    .logo img{height:45px;margin-right:8px;border-radius:50%;animation:float 4s ease-in-out infinite,colorShift 6s ease-in-out infinite alternate}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes colorShift{0%{box-shadow:0 0 15px #a855f7}33%{box-shadow:0 0 20px #4fc3f7}66%{box-shadow:0 0 25px #f06292}100%{box-shadow:0 0 15px #a855f7}}
+    nav a{color:#eee;margin-left:25px;text-decoration:none;transition:color .3s}
+    nav a:hover{color:#bb86fc}
+
+    .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;
+      background:radial-gradient(circle at center,#1a0028 0%,#000 80%)}
+    .hero h1{font-family:'Orbitron',sans-serif;font-size:3rem;color:#bb86fc;text-shadow:0 0 15px #a855f7}
+    .hero p{margin:20px 0;max-width:600px;color:#ccc}
+    .buttons{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+    .btn{padding:12px 25px;border:1px solid #bb86fc;border-radius:30px;background:transparent;color:#fff;font-weight:600;
+      text-transform:uppercase;letter-spacing:1px;transition:all .3s;cursor:pointer}
+    .btn:hover{background:#bb86fc;color:#000;box-shadow:0 0 20px #bb86fc}
+
+    section{padding:80px 10%;text-align:center;opacity:0;transform:translateY(40px);transition:all .8s ease-out}
+    h2{font-size:2rem;color:#bb86fc;margin-bottom:20px}
+    .about p{max-width:700px;margin:0 auto;color:#bbb}
+    .tokenomics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+    .token-box{background:rgba(255,255,255,0.05);border:1px solid rgba(187,134,252,0.3);border-radius:15px;padding:30px;
+      transition:transform .3s,box-shadow .3s}
+    .token-box:hover{transform:translateY(-5px);box-shadow:0 0 20px #bb86fc33}
+    .roadmap{max-width:700px;margin:0 auto;text-align:left}
+    .phase{margin:20px 0;display:flex;align-items:center;gap:10px}
+    .phase i{color:#bb86fc;font-size:1.5rem}
+    footer{padding:30px 10%;background:#0a0a0a;text-align:center;color:#777;border-top:1px solid rgba(128,0,255,0.3)}
+
+    /* MODAL */
+    .modal{display:none;position:fixed;z-index:200;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.8);
+      backdrop-filter:blur(5px);justify-content:center;align-items:center}
+    .modal-content{background:#111;border:1px solid rgba(187,134,252,0.3);border-radius:20px;padding:30px;width:95%;
+      max-width:450px;text-align:center;animation:pop .4s ease;color:#eee;box-shadow:0 0 20px #bb86fc33}
+    @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+    .close{color:#bb86fc;float:right;font-size:1.8rem;cursor:pointer}
+    .close:hover{color:#fff}
+    .modal-content h3{margin-top:10px;color:#bb86fc;font-family:'Orbitron',sans-serif}
+    .modal-content input{width:100%;padding:10px;margin-top:15px;border:1px solid #bb86fc66;background:#000;border-radius:10px;
+      color:#fff;font-family:monospace;text-align:center}
+    .modal-content iframe{margin-top:20px;width:100%;height:250px;border-radius:10px;border:none}
+    .modal-content a{display:inline-block;margin-top:20px;background:#bb86fc;color:#000;padding:10px 20px;border-radius:30px;
+      text-decoration:none;font-weight:600;transition:all .3s}
+    .modal-content a:hover{box-shadow:0 0 20px #bb86fc;transform:translateY(-2px)}
+
+    /* Toast */
+    #toast{visibility:hidden;min-width:140px;background:#bb86fc;color:#000;text-align:center;border-radius:20px;padding:10px;
+      position:fixed;z-index:300;left:50%;bottom:30px;transform:translateX(-50%);font-weight:600;box-shadow:0 0 15px #bb86fc}
+    #toast.show{visibility:visible;animation:fadeInOut 2s ease}
+    @keyframes fadeInOut{0%,100%{opacity:0;bottom:20px}10%,90%{opacity:1;bottom:30px}}
+
+    @media(max-width:768px){.hero h1{font-size:2.2rem}nav{display:none}}
+    
+    .about-content p {
+  text-align: left;
+  margin: 15px 0;
+  line-height: 1.7;
+  color: #ccc;
+}
+
+.about-content i {
+  color: #bb86fc;
+  font-size: 1.3rem;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="papi-logo.jpeg" alt="PAPI Logo">PAPI</div>
+    <nav>
+      <a href="#about">About</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#community">Community</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>The Pepe’s Rich Daddy — PAPI</h1>
+    <p>PAPI is the ultimate meme coin — the wise and wealthy father of PEPE.</p>
+    <div class="buttons">
+      <button class="btn" id="buyBtn">Buy on Pump.fun</button>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+  <h2>About PAPI</h2>
+
+  <div class="about-content">
+    <p><i class="ri-vip-crown-line"></i> <strong>$PAPI</strong> is more than a meme coin — it’s a movement born from the idea that memes can shape markets, culture, and community. The name stands for wisdom, wealth, and legacy — because PAPI doesn’t chase pumps, he creates them.</p>
+
+    <p><i class="ri-rocket-line"></i> Inspired by the success of legendary coins like $PEPE, PAPI represents the next evolution — a figure of authority and dominance in the meme economy. While others scream “to the moon,” PAPI owns the rocket.</p>
+
+    <p><i class="ri-team-line"></i> The project was built by a community of creators, developers, and believers in decentralized fun — aiming to merge humor, hype, and genuine utility under one banner. PAPI’s mission is to turn entertainment into empowerment.</p>
+
+    <p><i class="ri-eye-line"></i> <strong>Vision:</strong> To become the richest, most respected, and most meme-worthy coin in the digital kingdom — leading a movement where every holder becomes part of the PAPI legacy.</p>
+
+    <p><i class="ri-lightbulb-line"></i> <strong>Values:</strong> Strength, Loyalty, and Growth. PAPI stands for power built by the people — no whales, no insiders, just pure community-driven energy.</p>
+
+    <p><i class="ri-cpu-line"></i> <strong>Utility:</strong> As PAPI evolves, the community will gain access to NFTs, governance votes, and exclusive meme battles — where creativity and humor fuel the ecosystem.</p>
+
+    <p><i class="ri-community-line"></i> <strong>Community First:</strong> Every decision, every move, and every meme is powered by the holders. The more you engage, the more influence you have in shaping the empire of PAPI.</p>
+
+    <img src="papi-logo.jpeg" alt="PAPI Logo" style="margin-top:25px;width:150px;border-radius:12px;animation:float 4s ease-in-out infinite,colorShift 6s ease-in-out infinite alternate;">
+  </div>
+</section>
+
+  <section id="tokenomics">
+    <h2>Tokenomics</h2>
+    <div class="tokenomics">
+      <div class="token-box"><i class="ri-coins-line"></i><h3>Total Supply</h3><p>1,000,000,000 PAPI</p></div>
+      <div class="token-box"><i class="ri-bank-line"></i><h3>Taxes</h3><p>0% Buy / 0% Sell</p></div>
+      <div class="token-box"><i class="ri-fire-line"></i><h3>Launch</h3><p>100% Fair Launch on Pump.fun</p></div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="roadmap">
+      <div class="phase"><i class="ri-rocket-line"></i> Phase 1 — PAPI Awakens</div>
+      <div class="phase"><i class="ri-money-dollar-circle-line"></i> Phase 2 — Adopt $PEPE</div>
+      <div class="phase"><i class="ri-line-chart-line"></i> Phase 3 — Buy the Dip</div>
+      <div class="phase"><i class="ri-trophy-line"></i> Phase 4 — Rule the Market</div>
+    </div>
+  </section>
+
+  <section id="community">
+    <h2>Join the Community</h2>
+    <p>Be part of the movement. Connect, meme, and grow rich with PAPI.</p>
+    <div class="buttons" style="margin-top:20px;">
+      <a href="#" class="btn"><i class="ri-twitter-x-line"></i> Twitter</a>
+      <a href="#" class="btn"><i class="ri-telegram-line"></i> Telegram</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 PAPI. The Pepe’s Rich Daddy. All rights reserved.</p>
+    <p style="font-size:.8rem;">Disclaimer: This is a community-driven meme coin project. No financial advice.</p>
+  </footer>
+
+  <!-- BUY MODAL -->
+  <div class="modal" id="buyModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h3>Buy $PAPI</h3>
+      <p>Contract Address:</p>
+      <input type="text" id="contractAddress" value="YOUR_CONTRACT_ADDRESS_HERE" readonly>
+      <iframe src="https://dexscreener.com/solana/YOUR_PAIR_ADDRESS_HERE" allowfullscreen></iframe>
+      <a href="https://pump.fun" target="_blank"><i class="ri-shopping-bag-3-line"></i> Buy on Pump.fun</a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">Copied!</div>
+
+  <script>
+    const sections=document.querySelectorAll('section');
+    const fadeInOnScroll=()=>{sections.forEach(sec=>{const r=sec.getBoundingClientRect();if(r.top<window.innerHeight-100){sec.style.opacity=1;sec.style.transform='translateY(0)'}})};
+    window.addEventListener('scroll',fadeInOnScroll);fadeInOnScroll();
+
+    const modal=document.getElementById('buyModal'),buyBtn=document.getElementById('buyBtn'),
+    closeModal=document.getElementById('closeModal'),contract=document.getElementById('contractAddress'),toast=document.getElementById('toast');
+    buyBtn.onclick=()=>modal.style.display='flex';
+    closeModal.onclick=()=>modal.style.display='none';
+    window.onclick=e=>{if(e.target===modal)modal.style.display='none'};
+    contract.addEventListener('click',()=>{navigator.clipboard.writeText(contract.value);
+      toast.className='show';setTimeout(()=>toast.className=toast.className.replace('show',''),2000)});
+  </script>
+</body>
+</html>
